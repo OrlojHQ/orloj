@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Floo MCP server example**: `examples/resources/mcp-servers/mcp_server_floo_http.yaml` registers Floo's remote MCP server (`https://api.getfloo.com/mcp`, Streamable HTTP, bearer auth via a `floo-api-key` Secret) so agents can build and run production web apps on Floo.
 - **Built-in durable audit sink**: with `--storage-backend=postgres`, `orlojd` and `orlojworker` now persist audit events to a new `audit_events` table by default (disable with `--audit-store-enabled=false` / `ORLOJ_AUDIT_STORE_ENABLED=false`). `orlojd` prunes events older than `--audit-retention` (default 90 days; `0` keeps them forever; runs even when recording is disabled) and can export a time range as JSON lines with the one-shot `--audit-export-file`, `--audit-export-since`, and `--audit-export-until` flags. See [Audit Logging](docs/pages/operations/security.md#audit-logging).
 
 ### Changed
