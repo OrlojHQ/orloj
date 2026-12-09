@@ -1,0 +1,36 @@
+# Floo MCP server (remote HTTP): no local process; orlojd connects over Streamable HTTP.
+# Floo lets agents build and run production web apps: hosting, Postgres, auth,
+# scheduled jobs, and storage, managed through MCP. Docs: https://getfloo.com/docs/guides/mcp
+# After apply, the controller discovers tools and creates Tool resources for agents to reference.
+#
+# First create a Secret holding your Floo API key (the FLOO_KEY value; do not commit a real key):
+#
+#   apiVersion: orloj.dev/v1
+#   kind: Secret
+#   metadata:
+#     name: floo-api-key
+#   spec:
+#     stringData:
+#       value: replace-me
+apiVersion: orloj.dev/v1
+kind: McpServer
+metadata:
+  name: floo
+spec:
+  transport: http
+  endpoint: https://api.getfloo.com/mcp
+  auth:
+    secretRef: floo-api-key
+    profile: bearer
+  tool_filter:
+    include:
+      - list_orgs
+      - list_apps
+      - create_app
+      - plan_deploy
+      - list_deploys
+      - get_logs
+      - set_env_var
+  reconnect:
+    max_attempts: 3
+    backoff: 2s
